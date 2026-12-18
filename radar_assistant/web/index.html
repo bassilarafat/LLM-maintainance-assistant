@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar Maintenance Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" class="logo" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+        <path d="M12 12 L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+      </svg>
+      <span>Radar Maintenance Assistant</span>
+    </div>
+    <div class="controls">
+      <label class="equip">Equipment
+        <select id="equipment"><option value="">All equipment</option></select>
+      </label>
+      <button id="newChat" class="btn ghost" title="Start a new conversation">New chat</button>
+      <button id="openDocs" class="btn ghost">Knowledge base</button>
+      <span id="status" class="status" title="">checking…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat">
+      <div id="messages" class="messages">
+        <div class="welcome" id="welcome">
+          <h1>How can I help with the station today?</h1>
+          <p>Describe a fault, paste an error/alarm code, or ask about a maintenance procedure.
+             Answers are generated only from the station documentation and cite their sources.</p>
+          <div class="examples">
+            <button class="example">What does error code &lt;code&gt; mean and how do I clear it?</button>
+            <button class="example">Transmitter shows low output power – what should I check first?</button>
+            <button class="example">Give me the preventive maintenance steps for the antenna drive.</button>
+          </div>
+        </div>
+      </div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="1" placeholder="Describe the fault or ask a question…  (Enter to send, Shift+Enter for new line)"></textarea>
+        <button id="send" class="btn primary" type="submit">Send</button>
+      </form>
+      <p class="disclaimer">Always verify against official procedures and follow site safety rules
+        (LOTO, RF radiation, high voltage) before acting on any answer.</p>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" hidden>
+    <div class="drawer-head">
+      <h2>Knowledge base</h2>
+      <button id="closeDocs" class="btn ghost" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-actions">
+      <button id="reindex" class="btn primary">Index new / changed files</button>
+      <button id="rebuild" class="btn ghost" title="Drop the index and re-embed everything">Full rebuild</button>
+    </div>
+    <pre id="ingestLog" class="ingest-log" hidden></pre>
+    <div id="docStats" class="doc-stats"></div>
+    <table class="docs">
+      <thead><tr><th>Document</th><th>Type</th><th>Equipment</th><th>Chunks</th></tr></thead>
+      <tbody id="docRows"></tbody>
+    </table>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{"question": "What does error <CODE> mean and how do I clear it?", "expected_sources": ["error_codes/<file>.csv"], "expected_codes": ["<CODE>"], "must_mention": ["<keyword the answer must contain>"]}
+{"question": "<real question an engineer asked>", "expected_sources": ["manuals/<equipment>/<manual>.pdf"], "expected_pages": [34], "must_mention": []}

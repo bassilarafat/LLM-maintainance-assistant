@@ -1,0 +1,2 @@
+code,title,description,severity,subsystem,possible_causes,corrective_action
+EXAMPLE-001,<short message as shown on the console>,<what the code means>,<critical|major|minor|info>,<transmitter|receiver|antenna|signal processor|power|cooling|...>,<cause 1; cause 2>,<step 1; step 2; step 3>

@@ -1,0 +1,18 @@
+[project]
+name = "radar-assistant"
+version = "0.1.0"
+description = "Local (Ollama) RAG assistant for radar station maintenance and fault-finding"
+requires-python = ">=3.10"
+
+[project.scripts]
+radar-assistant = "radar_assistant.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["radar_assistant*"]
+
+[tool.setuptools.package-data]
+radar_assistant = ["web/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

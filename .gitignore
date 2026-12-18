@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+storage/
+data1
+# Station documents are often controlled/confidential - keep them out of git by default.
+data/**/*
+!data/README.md
+!data/**/
+!data/**/.gitkeep
+!data/**/*.template.*
